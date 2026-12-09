@@ -1,3 +1,4 @@
+# build-bump gradio-build
 """SZL Cosmos v3 — Holographic Estate Showcase (SZL Holdings / SZLHOLDINGS).
 v3 frontier push:
 - procedural volumetric nebula backdrop (fbm noise shader)
