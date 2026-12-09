@@ -1,8 +1,11 @@
-FROM python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+FROM python:3.11-slim
 WORKDIR /app
-COPY requirements.txt ./
-RUN pip install --no-cache-dir --require-hashes --only-binary=:all: -r requirements.txt
-COPY --chown=1000:1000 app.py index.html app.js style.css Dockerfile ./
-USER 1000:1000
-EXPOSE 7860
-CMD ["gunicorn","--workers","1","--threads","4","--timeout","45","--bind","0.0.0.0:7860","app:app"]
+RUN useradd -m -u 1000 user
+USER user
+ENV HOME=/home/user PATH=/home/user/.local/bin:$PATH
+WORKDIR $HOME/app
+COPY --chown=user requirements.txt $HOME/app/requirements.txt
+RUN pip install --no-cache-dir --user -r requirements.txt
+COPY --chown=user app.py $HOME/app/app.py
+ENV GRADIO_SERVER_NAME=0.0.0.0 GRADIO_SERVER_PORT=7860
+CMD ["python", "app.py"]
