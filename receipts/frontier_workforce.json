@@ -1,0 +1,22 @@
+{
+  "receipt": "frontier-workforce-delivery",
+  "utc": "2026-12-10T21:20:00Z",
+  "seats": {
+    "nemotron_orchestration": {
+      "model": "nemotron-3-ultra:cloud (local Ollama rail)",
+      "artifact": "docs/frontier_plan_nemotron.md",
+      "commit": "c2b89922ca4dcd8ddae86ea12d7495530f187e13",
+      "status": "DELIVERED 10-step plan, fail-closed conditions + receipt artifacts per step"
+    },
+    "kimi_pro_manual_work": {
+      "model": "kimi-k3.1-pro:cloud (local Ollama rail)",
+      "artifacts": {
+        "x402_client": "x402/x402_client.py commit 73bd9d1a969b07c7abbaa64da1c7b4e262fe2e94",
+        "cf_runbook": "docs/cloudflare_domain_runbook.md commit 6c79b808b0913ce538a82229c74bdf7be3c5865e"
+      },
+      "status": "DELIVERED: EIP-3009 exact-USDC client (x402 v1+v2 headers, spend cap, redirect-strip, fsync JSONL receipts, no secrets in output) + 13-step CF runbook"
+    }
+  },
+  "doctrine_check": "fail-closed paths present (GatewayUnavailable/ProtocolError/PaymentError/ReceiptError), receipts before completion enforced, no tokens or keys in any artifact",
+  "honest_limitations": "x402 client NOT yet load-tested against the live gateway (plan step 3 pending, requires X402_PRIVATE_KEY + web3); CF domain blocked on missing CF API token (owner-gated); local-device saturation by sibling seats required detached-worker pattern and cloud-model retry"
+}
