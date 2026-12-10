@@ -1,0 +1,23 @@
+{
+  "receipt": "szl-cosmos-holo-launch",
+  "utc": "2026-12-09T10:55:00Z",
+  "artifact": "SZLHOLDINGS/szl-cosmos-holo (public HF Space, docker/Gradio)",
+  "url": "https://szlholdings-szl-cosmos-holo.hf.space",
+  "head_commit": "6c125eca82232ee6d22ab3ce5041ac13987155b6",
+  "runtime_verified": "gradio config endpoint responded, 'SZL Cosmos v3' served",
+  "features": [
+    "procedural fbm nebula backdrop shader",
+    "hologram-shader proof core",
+    "champion-retention gauntlet viz (10 real challengers vs incumbent r20-shrink25)",
+    "live fail-closed verdicts from szl-frontier-receipts-holo",
+    "x402/USDC gateway tab",
+    "35-model estate ledger"
+  ],
+  "incidents_fixed_fail_closed": [
+    "build error: sibling Dockerfile expected static files, replaced with Gradio Dockerfile (52ea8f2)",
+    "runtime error: sibling requirements.txt was gunicorn-only, replaced with gradio>=4.44.0 (baf61ac)",
+    "rebuild trigger commit (6c125ec)"
+  ],
+  "note": "receipts mirror dataset main is PR-gated; receipt published in Space repo pending PR flow",
+  "doctrine": "fail-closed, receipts before claims, readiness never faked; zero-stomp: sibling szl-cosmos atlas left untouched"
+}
