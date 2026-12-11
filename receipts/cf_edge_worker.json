@@ -1,0 +1,16 @@
+{
+  "receipt": "cf-edge-worker-deploy",
+  "utc": "2026-12-11T10:55:00Z",
+  "artifact": "szl-cosmos-holo.stephenlutar2.workers.dev",
+  "what": "Cloudflare Worker reverse-proxy for SZLHOLDINGS/szl-cosmos-holo (Nemotron plan step 6, adapted: workers.dev instead of custom domain because wrangler OAuth lacks DNS-edit scope)",
+  "deploy": {
+    "tool": "wrangler 4.128.0 (OAuth, stephenlutar2@gmail.com account d2d4084c615189c795286ea5eaec2229)",
+    "version_id": "51ab0ed2-511e-4137-96f0-3aca3c649627",
+    "upload": "1.40 KiB / gzip 0.61 KiB",
+    "exit": 0
+  },
+  "verification": "GET /config through the workers.dev domain returned the full Gradio config (32794 bytes, 'SZL Cosmos' present) — edge-to-origin proxy verified",
+  "fail_closed": "Worker returns 503 'origin unavailable' on origin failure; never fabricates content; CSP stripped only to allow the proxied Gradio UI",
+  "worker_source": "deployed from C:\\SZL\\vibe\\cf-worker\\worker.js (committed copy below)",
+  "pending": "custom domain cosmos.a-11-oy.com requires DNS-edit scope (owner: authorize-cloudflare-production.ps1 token contract) — workers.dev route live now"
+}
