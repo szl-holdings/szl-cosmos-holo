@@ -1,0 +1,13 @@
+{
+  "receipt": "cf-edge-worker-v2",
+  "utc": "2026-12-11T10:56:00Z",
+  "artifact": "szl-cosmos-holo.stephenlutar2.workers.dev (Worker v2)",
+  "version_id": "77974137-83d3-4aa3-9788-cbbbfcd4ce07",
+  "routes": {
+    "__szl/health": "edge health JSON with live fail-closed origin probes — verified: space 200/424ms, gateway reachable/102ms",
+    "v1/* + infer/*": "x402-metered inference gateway passthrough — verified: POST /v1/chat/completions through the edge returned HTTP 402 with payment-required header intact (x-szl-guard also passed through)",
+    "default": "SZL Cosmos Holo showcase — verified: full Gradio config served through the edge"
+  },
+  "doctrine": "fail-closed 503 on origin failure; 402 payment headers passed through verbatim; nothing fabricated",
+  "nemotron_plan": "step 6 executed (adapted to workers.dev); step 10 scaffold (__szl/health) live; canary monitor script in progress (Kimi Pro)"
+}
