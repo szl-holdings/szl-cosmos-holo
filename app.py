@@ -281,6 +281,29 @@ with gr.Blocks(title="SZL Cosmos — Holographic Estate Showcase") as demo:
         probe_out = gr.Textbox(label="Probe result", interactive=False)
         probe_btn.click(probe_gateway, None, probe_out)
         gr.Markdown("Paid calls use x402 (USDC micro-payments). Example: POST " + GATEWAY + "/v1/chat/completions")
+        gr.Markdown(
+            "### Estate x402 client (Kimi Pro, receipts-verified)\n"
+            "Full fail-closed client lives in [x402/x402_client.py](https://huggingface.co/spaces/SZLHOLDINGS/szl-cosmos-holo/blob/main/x402/x402_client.py):\n"
+            "x402 v1+v2 headers, EIP-3009 TransferWithAuthorization for exact USDC on Base, spending cap,\n"
+            "redirect-stripping, and fsynced JSONL payment receipts. No completion is returned without a\n"
+            "settlement tx hash and a durable receipt.\n\n"
+            "```python\n"
+            "from x402_client import X402Client\n"
+            "client = X402Client(max_amount_usdc=\"1.00\", receipt_path=\"./x402_receipts.jsonl\")\n"
+            "completion = client.post_json(\"/v1/chat/completions\", payload)\n"
+            "```"
+        )
+    with gr.Tab("Receipts"):
+        gr.Markdown(
+            "### Estate receipts (fail-closed, published in this repo)\n"
+            "- **szl-cosmos-holo launch** — runtime verified, 3 build incidents disclosed (receipts/launch_v3.json)\n"
+            "- **Frontier workforce delivery** — Nemotron 10-step plan + Kimi Pro x402 client & CF runbook,\n"
+            "  doctrine check passed, honest limitations disclosed (receipts/frontier_workforce.json)\n"
+            "- **Champion retention gauntlet** — incumbent r20-shrink25 retained through 10 challengers,\n"
+            "  r33 closest-ever 0.9271 vs gate 0.9322, no manufactured green\n"
+            "- **Training frontier** — r40sd GREEN_R40SD_CANDIDATE_TRAINED (sha-verified, 2026-12-09)\n"
+            "- **Proof core** — Lean lutar-lean corpus, Rust creusot/Why3 lane, DSSE-signed hash-chained wave-logs"
+        )
     with gr.Tab("Proof core"):
         gr.Markdown("- Lean: lutar-lean corpus (Axle-verified theorems, SORRIES gate)\n- Rust: creusot/Why3 verification lane (verify-rust-std subset)\n- Receipts: DSSE-signed, hash-chained wave-logs - failures recorded, never hidden\n- Live mirror: SZLHOLDINGS/szl-frontier-receipts-holo (public)")
 
