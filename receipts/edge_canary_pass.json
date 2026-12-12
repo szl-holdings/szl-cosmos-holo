@@ -1,0 +1,11 @@
+{
+  "receipt": "edge-canary-pass",
+  "utc": "2026-12-12T01:47:00Z",
+  "what": "Nemotron plan step 10 executed: 30-minute canary watch over the estate edge",
+  "target": "https://szl-cosmos-holo.stephenlutar2.workers.dev/__szl/health",
+  "result": "SUMMARY samples=30 passed=30 error_rate=0.00% p99_ms=455.000 exit=0",
+  "detail": "all 30 samples space_ok=true and gateway_ok=true; space latency 24-455ms (p99 455ms was the cold first sample, steady-state 24-204ms); gateway latency 7-162ms",
+  "monitor": "edge/canary_monitor.py (logic: Kimi Pro; capture-repaired; UA fix disclosed: Cloudflare blocks default python-urllib UA)",
+  "metrics": "edge/canary_metrics_v2.jsonl (30 JSONL samples, published alongside this receipt)",
+  "doctrine": "fail-closed monitor: request failures would be recorded as unhealthy and ALERT with exit 1; nothing faked"
+}
