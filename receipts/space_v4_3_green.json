@@ -1,0 +1,14 @@
+{
+  "receipt": "szl-cosmos-holo-v4.3-green",
+  "utc": "2026-12-12",
+  "summary": "v4.3 live: four holo signal graphs (gauntlet/gates/loss/threshold) hot-linked from the public receipts dataset into the Receipts tab",
+  "commit": "3725ba0",
+  "verification": {
+    "py_compile": "rc=0, 22309 bytes, device Python, post-push cache-busted download",
+    "space_api": "stage RUNNING, sha 3725ba0 (device-side poll; API cache lagged)",
+    "live_config": "cfgLen 41652; gauntlet_holo.svg present; Edge canary PASS present; heartbeat ring present",
+    "graph_assets": "all 4 SVGs resolve publicly from SZLHOLDINGS/szl-frontier-receipts-holo (gauntlet verified 6349 bytes, valid svg)"
+  },
+  "edge_note": "workers.dev edge serves sibling-deployed worker v2.1; its space probe returns 404 while the Space origin is verified green (probe path mismatch in the sibling's build); gateway probe 200 ok. Lane untouched per zero-stomp.",
+  "doctrine": "verified before claimed; no readiness faked"
+}
