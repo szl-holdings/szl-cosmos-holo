@@ -325,4 +325,5 @@ with gr.Blocks(title="SZL Cosmos — Holographic Estate Showcase") as demo:
     with gr.Tab("Proof core"):
         gr.Markdown("- Lean: lutar-lean corpus (Axle-verified theorems, SORRIES gate)\n- Rust: creusot/Why3 verification lane (verify-rust-std subset)\n- Receipts: DSSE-signed, hash-chained wave-logs - failures recorded, never hidden\n- Live mirror: SZLHOLDINGS/szl-frontier-receipts-holo (public)")
 
-demo.launch(server_name
+demo.launch(server_name="0.0.0.0", server_port=7860
+)
