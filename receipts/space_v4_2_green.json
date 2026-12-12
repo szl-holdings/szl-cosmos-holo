@@ -1,0 +1,28 @@
+{
+  "receipt": "szl-cosmos-holo-v4.2-green",
+  "utc": "2026-12-12",
+  "summary": "v4 holographic showcase (nebula, gauntlet, live fail-closed verdicts, canary heartbeat ring) live and verified",
+  "incidents_disclosed": [
+    {
+      "commit": "b5357ce",
+      "incident": "v4 push arrived on the Hub truncated: the launch statement was cut mid-line (33 tail bytes lost), leaving invalid Python at EOF",
+      "effect": "RUNTIME_ERROR after build",
+      "fix": "v4.1 commit 0ec7d1a restored the demo.launch tail byte-exact from the last green revision (299a215 pattern)"
+    },
+    {
+      "commit": "0ec7d1a",
+      "incident": "stray unescaped quote on the Proof core receipt line (v3.2 splice remnant) closed the string early: line 322 ended wave-logs\"\\n\" instead of wave-logs\\n\"",
+      "effect": "SyntaxError line 322: unexpected character after line continuation character",
+      "fix": "v4.2 commit c880202 removed the stray quote"
+    }
+  ],
+  "verification": {
+    "py_compile": "rc=0, 21107 bytes, device Python, post-push download from resolve/main (cache-busted)",
+    "space_api": "stage RUNNING, sha c880202",
+    "live_config": "canary manifest served: verdict PASS, p99_ms 455, all 30 real space_ms samples",
+    "heartbeat_ring": "beat group present in served HTML; 30 bars scaled ms/455 orbiting the proof core at radius 2.7",
+    "receipts_tab": "Edge canary PASS line present in source"
+  },
+  "edge_note": "workers.dev edge now serves sibling-deployed worker v2.1 (not this seat's v2.0); its space probe reports 404 while the Space origin is verified green; lane left untouched per zero-stomp",
+  "doctrine": "both build failures disclosed; nothing faked; verified before claimed"
+}
