@@ -28,3 +28,7 @@ Served through the estate's Cloudflare Worker — one entry for showcase + meter
 - **Health (fail-closed):** https://szl-cosmos-holo.stephenlutar2.workers.dev/__szl/health
 - **x402 inference:** POST https://szl-cosmos-holo.stephenlutar2.workers.dev/v1/chat/completions — returns the x402 402 payment challenge verbatim; pay exact USDC on Base and retry with proof (see [x402/x402_client.py](https://huggingface.co/spaces/SZLHOLDINGS/szl-cosmos-holo/blob/main/x402/x402_client.py))
 - **Origin:** https://szlholdings-szl-cosmos-holo.hf.space
+
+
+---
+Governance: SZLHOLDINGS estate asset, provenance-governed (measured truth doctrine).
