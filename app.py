@@ -89,7 +89,8 @@ def manifest_json():
               "updated": u, "downloads": d, "public": p, "idx": i}
              for i, (n, f, u, d, p) in enumerate(MODELS)]
     orbits = [{"name": n, "updated": u} for n, u in SPACES]
-    return json.dumps({"stars": stars, "orbits": orbits, "receipts": RECEIPTS_BAKED, "gauntlet": GAUNTLET})
+    CANARY = {"verdict": "PASS", "p99_ms": 455, "space_ms": [455,101,85,160,72,67,57,24,24,66,32,26,80,44,40,62,104,59,75,26,37,50,65,70,45,51,204,88,68,98]}
+    return json.dumps({"stars": stars, "orbits": orbits, "receipts": RECEIPTS_BAKED, "gauntlet": GAUNTLET, "canary": CANARY})
 
 def ledger_rows():
     return [[n, fam, upd, dl, "public" if pub else "private"] for n, fam, upd, dl, pub in MODELS]
@@ -200,6 +201,19 @@ scene.add(challengers);
 const crown = new THREE.Mesh(new THREE.TorusGeometry(1.9, 0.05, 8, 60), new THREE.MeshBasicMaterial({color: 0xffd166, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending}));
 crown.rotation.x = Math.PI/2.4;
 scene.add(crown);
+const beat = new THREE.Group();
+const bars = [];
+const CAN = DATA.canary;
+if (CAN && CAN.space_ms) {
+  CAN.space_ms.forEach((ms, i) => {
+    const h = 0.12 + (ms / 455) * 0.85;
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.06, h, 0.06), new THREE.MeshBasicMaterial({color: 0x7ee8fa, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false}));
+    const a = (i / CAN.space_ms.length) * Math.PI * 2;
+    bar.position.set(Math.cos(a) * 2.7, h / 2 - 0.4, Math.sin(a) * 2.7);
+    beat.add(bar); bars.push(bar);
+  });
+  scene.add(beat);
+}
 const holoUniforms = { uTime: { value: 0 }, uColor: { value: new THREE.Color("#4cc9f0") } };
 const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.35, 1), new THREE.ShaderMaterial({
   uniforms: holoUniforms, transparent: true, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false,
@@ -235,13 +249,16 @@ const pick = new THREE.Raycaster(); pick.params.Points.threshold = 0.4;
 const mouse = new THREE.Vector2(); let hovered = -1;
 addEventListener("pointermove", (e) => { mouse.x = (e.clientX/innerWidth)*2-1; mouse.y = -(e.clientY/innerHeight)*2+1; });
 const hud = document.getElementById("hud");
-const idleHud = "SZL COSMOS v3\ndrag to orbit - scroll to zoom - hover a star\nred nodes = fallen challengers (the gauntlet)";
+const idleHud = "SZL COSMOS v3\ndrag to orbit - scroll to zoom - hover a star\nred nodes = fallen challengers (the gauntlet)\ncyan ring = 30 real canary latency samples (PASS, p99 455ms)";
 renderer.setAnimationLoop((tm) => {
   const time = tm * 0.001;
   holoUniforms.uTime.value = time; nebUniforms.uTime.value = time;
   controls.update();
   core.rotation.y += 0.004; coreWire.rotation.copy(core.rotation);
   crown.rotation.z += 0.002;
+  beat.rotation.y += 0.0012;
+  const pulse = 0.65 + 0.35 * Math.sin(time * 2.0);
+  bars.forEach((b) => { b.material.opacity = pulse; });
   starMat.opacity = 0.85 + 0.15 * Math.sin(time*2.2);
   for (let i = 0; i < CH; i++){
     const a = time*0.3 + i*(Math.PI*2/CH);
@@ -302,9 +319,10 @@ with gr.Blocks(title="SZL Cosmos — Holographic Estate Showcase") as demo:
             "- **Champion retention gauntlet** — incumbent r20-shrink25 retained through 10 challengers,\n"
             "  r33 closest-ever 0.9271 vs gate 0.9322, no manufactured green\n"
             "- **Training frontier** — r40sd GREEN_R40SD_CANDIDATE_TRAINED (sha-verified, 2026-12-09)\n"
-            "- **Proof core** — Lean lutar-lean corpus, Rust creusot/Why3 lane, DSSE-signed hash-chained wave-logs"
+            "- **Proof core** — Lean lutar-lean corpus, Rust creusot/Why3 lane, DSSE-signed hash-chained wave-logs"\n"
+            "- **Edge canary PASS** — 30/30 samples over 30 minutes, p99 455ms, zero errors (receipts/edge_canary_pass.json)"
         )
     with gr.Tab("Proof core"):
-        gr.Markdown("- Lean: lutar-lean corpus (Axle-verified theorems, SORRIES gate)\n            "- **Edge canary PASS** - 30/30 samples over 30 minutes, p99 455ms, zero errors (receipts/edge_canary_pass.json)"\n- Rust: creusot/Why3 verification lane (verify-rust-std subset)\n- Receipts: DSSE-signed, hash-chained wave-logs - failures recorded, never hidden\n- Live mirror: SZLHOLDINGS/szl-frontier-receipts-holo (public)")
+        gr.Markdown("- Lean: lutar-lean corpus (Axle-verified theorems, SORRIES gate)\n- Rust: creusot/Why3 verification lane (verify-rust-std subset)\n- Receipts: DSSE-signed, hash-chained wave-logs - failures recorded, never hidden\n- Live mirror: SZLHOLDINGS/szl-frontier-receipts-holo (public)")
 
 demo.launch(server_name
