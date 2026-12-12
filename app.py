@@ -322,6 +322,16 @@ with gr.Blocks(title="SZL Cosmos — Holographic Estate Showcase") as demo:
             "- **Proof core** — Lean lutar-lean corpus, Rust creusot/Why3 lane, DSSE-signed hash-chained wave-logs\n"
             "- **Edge canary PASS** — 30/30 samples over 30 minutes, p99 455ms, zero errors (receipts/edge_canary_pass.json)"
         )
+        gr.HTML(
+            "<div style='margin-top:10px'>"
+            "<h4 style='color:#7ee8fa;font-family:ui-monospace;margin:6px 0'>Signal graphs - live from the public receipts dataset</h4>"
+            "<div style='display:flex;flex-wrap:wrap;gap:10px'>"
+            "<img src='https://huggingface.co/datasets/SZLHOLDINGS/szl-frontier-receipts-holo/resolve/main/graphs/gauntlet_holo.svg' style='width:48%;background:#000;border:1px solid #12303a;border-radius:8px' alt='gauntlet'>"
+            "<img src='https://huggingface.co/datasets/SZLHOLDINGS/szl-frontier-receipts-holo/resolve/main/graphs/gates_holo.svg' style='width:48%;background:#000;border:1px solid #12303a;border-radius:8px' alt='gates'>"
+            "<img src='https://huggingface.co/datasets/SZLHOLDINGS/szl-frontier-receipts-holo/resolve/main/graphs/loss_curve_holo.svg' style='width:48%;background:#000;border:1px solid #12303a;border-radius:8px' alt='loss'>"
+            "<img src='https://huggingface.co/datasets/SZLHOLDINGS/szl-frontier-receipts-holo/resolve/main/graphs/threshold_holo.svg' style='width:48%;background:#000;border:1px solid #12303a;border-radius:8px' alt='threshold'>"
+            "</div></div>"
+        )
     with gr.Tab("Proof core"):
         gr.Markdown("- Lean: lutar-lean corpus (Axle-verified theorems, SORRIES gate)\n- Rust: creusot/Why3 verification lane (verify-rust-std subset)\n- Receipts: DSSE-signed, hash-chained wave-logs - failures recorded, never hidden\n- Live mirror: SZLHOLDINGS/szl-frontier-receipts-holo (public)")
 
