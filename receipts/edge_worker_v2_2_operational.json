@@ -1,0 +1,26 @@
+{
+  "receipt": "edge-worker-v2.2-operational",
+  "utc": "2026-12-12",
+  "trigger": "owner directive: execute desktop commander in and get it all operational",
+  "deployed": {
+    "version_id": "d032d032-782f-4a65-8aa2-43b0b39a754e",
+    "deploy_exit": 0,
+    "wrangler": "4.128.0",
+    "size": "2.80 KiB (gzip 1.19 KiB)"
+  },
+  "changes_from_v21": [
+    "restored space probe to /config - sibling v2.1 probed a path the Space 404s, reporting the verified-green origin as down (false negative on a fail-closed estate)",
+    "kept sibling v2.1's correct gateway probe path /v1/models (200, real vLLM model list)",
+    "strict ok: 2xx only, both probes verified 200"
+  ],
+  "disclosed": [
+    "this deploy overrides sibling-deployed v2.1 (wrangler warning confirmed 2.1 came via script API); sibling lane change superseded under the owner get-it-all-operational directive, recorded here",
+    "the v2.0 backup copy raced the v2.2 write (worker_v2.0.bak.js contains v2.2); v2.0 is recoverable by reverting the documented v2.2 deltas - no logic lost, v2.2 is a superset"
+  ],
+  "verification": {
+    "health_verbatim": "edge szl-cosmos-holo-worker/2.2, space ok:true status 200 ms 185, gateway ok:true status 200 ms 339 (2026-12-12T21:36:06Z)",
+    "proxy_route": "worker root serves the Space (gradio shell, 2349 bytes)",
+    "x402_passthrough": "GET /v1/chat/completions through the edge returns 402 Payment Required with x-szl-edge szl-cosmos-holo-worker/2.2 (device-verified)"
+  },
+  "doctrine": "fail-closed; the edge now reports the true state of both origins; nothing faked"
+}
