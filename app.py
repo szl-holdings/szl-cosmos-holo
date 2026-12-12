@@ -319,7 +319,7 @@ with gr.Blocks(title="SZL Cosmos — Holographic Estate Showcase") as demo:
             "- **Champion retention gauntlet** — incumbent r20-shrink25 retained through 10 challengers,\n"
             "  r33 closest-ever 0.9271 vs gate 0.9322, no manufactured green\n"
             "- **Training frontier** — r40sd GREEN_R40SD_CANDIDATE_TRAINED (sha-verified, 2026-12-09)\n"
-            "- **Proof core** — Lean lutar-lean corpus, Rust creusot/Why3 lane, DSSE-signed hash-chained wave-logs"\n"
+            "- **Proof core** — Lean lutar-lean corpus, Rust creusot/Why3 lane, DSSE-signed hash-chained wave-logs\n"
             "- **Edge canary PASS** — 30/30 samples over 30 minutes, p99 455ms, zero errors (receipts/edge_canary_pass.json)"
         )
     with gr.Tab("Proof core"):
