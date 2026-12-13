@@ -1,0 +1,98 @@
+{
+  "receipt": "estate-audit-20261213",
+  "utc": "2026-12-13",
+  "trigger": "owner directive: zoom out, make sure no gaps or bandaids; audit github org szl-holdings all repos one by one; fully align with huggingface szlholdings models datasets kernels spaces; back to github; then cloudflare monetize and push the frontier and pypi.org",
+  "phase_a_github_census": {
+    "repos_total": 255,
+    "growth_since_1212": 64,
+    "archived": 35,
+    "pushed_last_7d": 210,
+    "pushed_last_36h": 17,
+    "stale_over_30d": 16,
+    "stale_list": [
+      "szl-otel-mesh",
+      "warhacker-demo",
+      "szl-formula-ledger",
+      "developers",
+      "szl-fleet-overlay",
+      "lean-kernel",
+      "szl-organ-integrity",
+      "szl-telemetry",
+      "szl-experiments",
+      "khipu-lab",
+      "governed-inference-meter",
+      "szl-cookbook",
+      "szl-uds-deployment",
+      "docs-site",
+      "ouroboros",
+      "szl-kernels-live"
+    ],
+    "repos_with_open_issues": 92,
+    "issue_hotspots": {
+      "a11oy": 70,
+      "szl-forge": 55,
+      ".github": 37,
+      "szl-gpu-bridge": 30,
+      "szl-org-health": 21,
+      "szl-frontier": 12
+    },
+    "languages": {
+      "Python": 178,
+      "JavaScript": 23,
+      "TypeScript": 13,
+      "CSS": 11,
+      "HTML": 9,
+      "none": 13,
+      "Shell": 3,
+      "other": 5
+    }
+  },
+  "phase_b_hf_alignment": {
+    "hf_inventory": {
+      "models": 234,
+      "datasets": 204,
+      "spaces": 92
+    },
+    "orphan_spaces_found": 7,
+    "orphan_spaces_list": [
+      "gate-replay",
+      "szl-cosmos-holo",
+      "trace-receipts",
+      "commander-bridge",
+      "leanproof-heatmap",
+      "estate-ops-dashboard",
+      "estate-release-heatmap"
+    ],
+    "orphan_closed_this_seat": "szl-cosmos-holo: GitHub repo created via owner gh auth, full Space git history pushed byte-exact, ALIGNMENT.md sync contract added (commit 89aad39)",
+    "orphans_remaining_sibling_lanes": 6,
+    "hf_kernels_note": "HF Kernels are not enumerable via the hf_fs connector (no kernels scope); kernel-named assets verified instead: szl-kernels (model + GitHub repo + PyPI package), szl-khipu-kernels (model), lean-kernel / khipu-proof-loom / szl-kernel-attest (repos), szl-kernels-live (repo, stale 30d)",
+    "pypi_org_profile": "pypi.org/org/szl-holdings - 31 projects, releases Dec 1-12 2026 (active lane, runs from another seat: no twine/pypirc/pypi token on this device)",
+    "pypi_alignment": {
+      "packages_total": 31,
+      "aligned_with_github_repos": 27,
+      "gaps": [
+        "szl-triage",
+        "szl-receipt-dsse",
+        "szl",
+        "szl-receipts"
+      ]
+    }
+  },
+  "phase_c_back_to_github": {
+    "new_repo": "szl-holdings/szl-cosmos-holo (public)",
+    "mirror_verified": "README.md blob f89c5aa, receipts/space_v4_3_green.json blob d8d0c0e present on GitHub main",
+    "sync_contract": "ALIGNMENT.md documents GitHub=source-mirror of the HF Space; drift-forbidden",
+    "org_repo_count_after": 256
+  },
+  "phase_d_cloudflare_monetize_frontier_pypi": {
+    "edge_worker": "szl-cosmos-holo-worker/2.2 green: space probe 200 ok:true (411ms)",
+    "gateway_change_disclosed": "inference.a-11-oy.com /v1/models now returns 403 (was 200 with real vLLM model list on 2026-12-12); x402 edge route /v1/chat/completions now 403 (was 402 Payment Required) - sibling gateway lane added access control or regressed; surfaced, untouched per zero-stomp; monetization probe path needs the gateway seat's confirmation",
+    "owner_gated_unchanged": [
+      "CF DNS token for cosmos.a-11-oy.com (authorize-cloudflare-production.ps1 ready)",
+      "X402_PRIVATE_KEY for live paid x402 load test",
+      "PyPI publish credentials (lane runs from another seat)"
+    ]
+  },
+  "estate_compute_note": "Brev Blackwell brev-zaguxuqbem (RTX PRO 6000 96GB) SSH-wired from device (brev-blackwell host, owner key); disk was 92% full (9.6G free) on 2026-12-12 - flagged as estate gap; Jupyter surface jupyter-zaguxuqbem.gobrev.dev 403s without token (SSH is the operational rail)",
+  "doctrine": "read-only audit except the in-lane szl-cosmos-holo alignment; sibling gaps recorded propose-only; no readiness faked"
+}
