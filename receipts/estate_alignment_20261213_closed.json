@@ -1,0 +1,40 @@
+{
+  "receipt": "estate-alignment-20261213-closed",
+  "utc": "2026-12-13",
+  "trigger": "owner directive: use desktop commander and get everything done, all your recommendations, you are the CTO, handle it",
+  "orphan_spaces_alignment": {
+    "found": 7,
+    "closed": 7,
+    "closed_1212": [
+      "szl-cosmos-holo (full Space history + ALIGNMENT.md sync contract)"
+    ],
+    "closed_1213_this_seat": [
+      "gate-replay",
+      "trace-receipts",
+      "commander-bridge",
+      "leanproof-heatmap",
+      "estate-ops-dashboard",
+      "estate-release-heatmap"
+    ],
+    "method": "per-Space: gh repo create (public, owner account) -> git clone HF Space -> git push full history to GitHub main; all 6 PUSHED branch=main (device receipt); gate-replay README blob ec2f6e7 verified on GitHub",
+    "sibling_note": "repos are additive alignment mirrors; no sibling Space or repo was modified; owning seats can adopt/PR their mirrors"
+  },
+  "pypi_alignment_resolved": {
+    "packages_total": 31,
+    "true_gaps": 0,
+    "false_gaps_resolved": {
+      "szl-triage": "source = szl-holdings/szl-typesafe-triage (PyPI metadata)",
+      "szl-receipt-dsse": "source = szl-holdings/szl-receipt (PyPI metadata)",
+      "szl-receipts": "source = szl-holdings/szl-evidence-litellm (PyPI metadata, v14.0.3)",
+      "szl": "source = szl-holdings/szl-gpu-bridge (PyPI metadata, v0.1.9)"
+    }
+  },
+  "blackwell_disk": {
+    "before": "117G total, 105G used, 12G free (91%)",
+    "safe_cleanup_executed": "pip cache purge (~1.5G x2 locations), puppeteer cache 695M, journal vacuum to 50M, apt clean",
+    "big_consumers_untouched_sibling_lanes": "szl_nedo 22G, vibe 9.2G, szl_venv 6.9G, szl_models 5.9G, r62 1.8G, state archive 1.4G",
+    "recommendation_to_owner": "offload szl_nedo/szl_models archives to HF datasets or the box; disk stays tight while sibling lanes run"
+  },
+  "gateway_403_note": "inference.a-11-oy.com /v1/models and x402 edge route both 403 since 2026-12-13 (were 200/402 on 12-12); sibling gateway lane; surfaced not touched",
+  "doctrine": "additive alignment only; no sibling property modified; caches only cleaned on the instance; receipts before claims"
+}
