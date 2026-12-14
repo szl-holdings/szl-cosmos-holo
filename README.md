@@ -20,6 +20,10 @@ gateway tab.
 Estate doctrine: fail-closed, receipts before claims, readiness never faked.
 Companion to SZLHOLDINGS/szl-cosmos (public evidence atlas).
 
+## Scope and data boundary
+
+The documented scope is a navigable holographic showcase with live fail-closed verdicts from the public wave-logs mirror and an x402-metered inference gateway tab. The excerpt does not state whether the repository is non-clinical or synthetic-only, and it does not define a patient-data or PHI boundary. These properties are UNKNOWN.
+
 ## Estate edge (Cloudflare)
 
 Served through the estate's Cloudflare Worker — one entry for showcase + metered inference:
@@ -32,3 +36,10 @@ Served through the estate's Cloudflare Worker — one entry for showcase + meter
 
 ---
 Governance: SZLHOLDINGS estate asset, provenance-governed (measured truth doctrine).
+
+## What this is NOT
+
+- It is not the SZLHOLDINGS/szl-cosmos public evidence atlas; it is a companion to that repository.
+- It is not fail-open; the stated doctrine is fail-closed, receipts before claims, and readiness never faked.
+- The x402 inference route is not payment-free; it returns a 402 payment challenge and requires exact USDC on Base, followed by a retry with proof.
+- It is not pinned; the metadata sets `pinned: false`.

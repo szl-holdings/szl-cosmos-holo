@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata in this file."
+title: "szl-cosmos-holo"
+abstract: "Source mirror of the SZL Cosmos holographic estate showcase (HF Space SZLHOLDINGS/szl-cosmos-holo): Three.js hologram, champion-retention gauntlet, live signal graphs, x402 monetization tab, fail-closed receipts."
+type: software
+authors:
+  - name: "SZL Holdings"
+repository-code: "https://github.com/szl-holdings/szl-cosmos-holo"
