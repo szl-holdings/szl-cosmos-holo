@@ -58,7 +58,15 @@ The offline tests make no claim of live generation.
 
 ## Scope and data boundary
 
-This public showcase is a companion to SZLHOLDINGS/szl-cosmos. Only use
-images and prompts authorized for the private operator and inference service.
+This public showcase is a companion to [SZL Cosmos](https://huggingface.co/spaces/SZLHOLDINGS/szl-cosmos).
+It has no clinical validation here. Use it for non-clinical examples only.
+Only use images and prompts authorized for the private operator and inference service.
+
+## Limitations
+
+The Space cannot authenticate or generate answers. A successful catalog check
+does not verify the GPU lease, model revision or acceptance of a POST. If an
+embedded viewer prevents downloads, open the standalone `prepare.html` file.
+
 The historical x402 example under `x402/` is separate from this flow and is
 excluded from the public container.
