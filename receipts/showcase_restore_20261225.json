@@ -1,0 +1,25 @@
+{
+  "receipt": "showcase-restore-20261225",
+  "utc": "2026-12-25",
+  "trigger": "owner directive: desktop commander in and get it all operational, no gaps or bandaids, fully production",
+  "outage": {
+    "what": "SZL Cosmos Holo showcase (this Space) was dark to the public for 9 days",
+    "cause": "flipped PRIVATE on 2026-12-16 during the estate visibility incident; the 436-repo restore_public_v2 sweep missed it (residual -7 spaces, under the L1 20 percent alarm so no alarm fired); the Space had also gone SLEEPING (dormant)",
+    "evidence": "anonymous /config 404-to-401; authenticated ls showed private:true; device API GET 401 anonymous"
+  },
+  "restore": {
+    "method": "device-side HF API with estate token (edge-debug rail; the merge_work token was found STALE 401 - disclosed; no token values printed anywhere)",
+    "set_public": "PUT /api/spaces/SZLHOLDINGS/szl-cosmos-holo/settings {private:false} -> 200 (POST variant 404)",
+    "restart": "POST restart -> 200 (stage was SLEEPING)",
+    "readback": "private:false, stage RUNNING, sha f8026ca, polls=0 (woke immediately)"
+  },
+  "verification": {
+    "public_cfg": "https://szlholdings-szl-cosmos-holo.hf.space/config serves 200 with canary manifest + heartbeat ring present",
+    "edge_health": "szl-cosmos-holo-worker/2.2: space ok:true 200 344ms, gateway ok:true 200 426ms - FIRST all-green edge health since 2026-12-13 (gateway 403 was a sibling-lane outage, since fixed by that lane)"
+  },
+  "repo_state": {
+    "head": "f8026ca = sibling license/README remediation 2026-12-16 (LICENSE 631->11357 full Apache-2.0, README +11 lines); app.py UNTOUCHED at 22309 bytes (v4.3)",
+    "mirror": "GitHub szl-holdings/szl-cosmos-holo already carried the license change (sibling synced with 'GitHub is source of truth' commit); rebase confirmed 3/3 patches already upstream; push everything-up-to-date"
+  },
+  "doctrine": "fail-closed throughout the outage (edge reported the truth); restore verified before claimed; no readiness faked; token hygiene held"
+}
