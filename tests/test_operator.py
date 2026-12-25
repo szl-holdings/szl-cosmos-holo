@@ -1,7 +1,9 @@
+import ast
 import base64
 import io
 import json
 import os
+from pathlib import Path
 import subprocess
 import sys
 import unittest
@@ -41,6 +43,17 @@ class ClientTests(unittest.TestCase):
         self.response.status = 200
         self.response.getheader.return_value = "application/json; charset=utf-8"
         self.response.read.return_value = dump(RESULT)
+
+    def test_visualization_module_syntax(self):
+        # Evaluate the Python string literal so escaped newlines are exercised.
+        tree = ast.parse(Path("app.py").read_text(encoding="utf-8"))
+        scene = next(ast.literal_eval(node.value) for node in tree.body
+                     if isinstance(node, ast.Assign)
+                     and getattr(node.targets[0], "id", "") == "HOLOGRAM_HTML")
+        module = scene.split('<script type="module">')[1].split("</script>")[0]
+        self.assertIn("THREE.WebGLRenderer", module)
+        subprocess.run(["node", "--input-type=module", "--check"],
+                       input=module.replace("__MANIFEST__", "{}"), text=True, check=True)
 
     def test_browser_to_operator(self):
         data = subprocess.check_output(["node", "tests/preparation.mjs", picture()])

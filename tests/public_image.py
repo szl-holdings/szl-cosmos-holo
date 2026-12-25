@@ -13,6 +13,8 @@ config = str(app.demo.get_config_file())
 for marker in ("Three", "Estate ledger", "Private request", "Download request"):
     assert marker.lower() in config.lower(), marker
 assert "PAYMENT_CONTEXT" not in config
+assert config.count("<iframe") >= 2
+assert "<script" not in config
 
 with patch("app.http.client.HTTPSConnection") as transport:
     conn = transport.return_value

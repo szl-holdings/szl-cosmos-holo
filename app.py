@@ -139,7 +139,7 @@ def preparation_frame():
     )
 
 
-HOLOGRAM_HTML = """<!DOCTYPE html>
+HOLOGRAM_HTML = r"""<!DOCTYPE html>
 <html><head><meta charset="utf-8"><style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:ui-monospace,system-ui}
 #stage{width:100%;height:84vh;background:#000}
@@ -316,7 +316,14 @@ addEventListener("resize", () => { camera.aspect = innerWidth/innerHeight; camer
 
 with gr.Blocks(title="SZL Cosmos — Holographic Estate Showcase") as demo:
     gr.Markdown("# \U0001F30C SZL Cosmos v3\nNavigable hologram of the SZL Holdings governed-AI estate: procedural nebula, hologram-shader proof core, the champion-retention gauntlet (10 real challengers vs the incumbent), and live fail-closed verdicts.")
-    gr.HTML(HOLOGRAM_HTML.replace("__MANIFEST__", manifest_json()))
+    # The complete document needs its own script execution context. Gradio
+    # inserts ordinary HTML through innerHTML, which leaves script tags inert.
+    scene = HOLOGRAM_HTML.replace("__MANIFEST__", manifest_json())
+    gr.HTML(
+        '<iframe title="Cosmos holographic estate" sandbox="allow-scripts" '
+        'referrerpolicy="no-referrer" style="width:100%;height:84vh;border:0" '
+        f'srcdoc="{html.escape(scene, quote=True)}"></iframe>'
+    )
     with gr.Tab("Estate ledger"):
         gr.Dataframe(value=ledger_rows(), headers=["model", "family", "updated", "downloads", "visibility"], interactive=False)
     with gr.Tab("Champion retention gauntlet"):
