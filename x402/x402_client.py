@@ -377,8 +377,7 @@ class X402Client:
             "tx_hash": tx_hash,
             "resource": safe_resource,
         }
-        line = (json.dumps(receipt, sort_keys=True, separators=(",", ":")) + "
-").encode()
+        line = (json.dumps(receipt, sort_keys=True, separators=(",", ":")) + "\n").encode()
         try:
             self.receipt_path.parent.mkdir(parents=True, exist_ok=True)
             fd = os.open(

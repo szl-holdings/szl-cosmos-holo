@@ -14,32 +14,62 @@ short_description: 3D holographic showcase of the SZL Holdings estate
 
 Navigable holographic showcase: procedural nebula backdrop, hologram-shader proof core,
 the champion-retention gauntlet (10 real challenger rungs vs the incumbent r20-shrink25),
-live fail-closed verdicts from the public wave-logs mirror, and the x402-metered inference
-gateway tab.
+live verdicts from the public wave-logs mirror, and local Cosmos request preparation.
 
-Estate doctrine: fail-closed, receipts before claims, readiness never faked.
-Companion to SZLHOLDINGS/szl-cosmos (public evidence atlas).
+## Prepare a request
+
+Open **Cosmos · Private request** in the showcase or open `prepare.html` offline.
+Select a still PNG or JPEG up to 640 KiB. Each side may be at most 4,096
+pixels and the total may be at most 4,194,304 pixels. Animated images are
+rejected before pixel decoding. Enter a prompt (1–1,024 characters after
+trimming, no NUL characters), choose 1–48 new tokens, then download the JSON. The file includes
+the original image, including any embedded metadata. Keep it private. The form
+has no upload, login, payment or generation action. The optional public check
+reads only the model catalog and cannot establish serving readiness.
+
+## Private operator only
+
+Run on a trusted owner-controlled host with Python 3.11 and the dependencies
+in `requirements-operator.txt`. The public image excludes this client.
+Review the request before running. Have the owner's private launcher inject
+an existing, single-use, route-authorized `PAYMENT_CONTEXT` into the child
+environment for one invocation. Never paste it into the UI, shell arguments,
+files, CI, logs or repository. Do not run under tracing or session recording.
+
+```sh
+python operator_client.py < cosmos-request.json
+```
+
+The client consumes the process variable, validates the request, and sends at
+most one HTTPS POST to `https://inference.a-11-oy.com/v1/cosmos/generate`.
+Only `image_b64` (standard raw base64), `prompt` and `max_new_tokens` are sent
+in the body. The authorization goes in the PAYMENT-CONTEXT header. The client
+cannot revoke the parent environment or enforce server-side replay policy.
+It never obtains credentials, pays a challenge, follows a redirect or retries.
+An authorized invocation may consume remote compute. A timeout leaves the
+remote outcome unknown.
+
+Only HTTP 200 JSON with exactly the pinned model
+`SZLHOLDINGS/cosmos3-nano-vlm-forge-run2`, revision
+`63ca28e1c5a82a14a0213d650ae723039e435eab`, a nonblank `answer` of at most 4,096 characters (including whitespace) without
+NUL characters, and
+`fallback: false` is returned on stdout. Treat output as private. Failures
+exit nonzero with a generic diagnostic. Limits are 1 MiB of input JSON,
+64 KiB of response and a 15-second socket timeout. Gateway admission,
+a dedicated serving backend and a valid context are external prerequisites.
+The offline tests make no claim of live generation.
 
 ## Scope and data boundary
 
-The documented scope is a navigable holographic showcase with live fail-closed verdicts from the public wave-logs mirror and an x402-metered inference gateway tab. The excerpt does not state whether the repository is non-clinical or synthetic-only, and it does not define a patient-data or PHI boundary. These properties are UNKNOWN.
+This public showcase is a companion to [SZL Cosmos](https://huggingface.co/spaces/SZLHOLDINGS/szl-cosmos).
+It has no clinical validation here. Use it for non-clinical examples only.
+Only use images and prompts authorized for the private operator and inference service.
 
-## Estate edge (Cloudflare)
+## Limitations
 
-Served through the estate's Cloudflare Worker — one entry for showcase + metered inference:
+The Space cannot authenticate or generate answers. A successful catalog check
+does not verify the GPU lease, model revision or acceptance of a POST. If an
+embedded viewer prevents downloads, open the standalone `prepare.html` file.
 
-- **Edge URL:** https://szl-cosmos-holo.stephenlutar2.workers.dev (Worker v2, version 77974137)
-- **Health (fail-closed):** https://szl-cosmos-holo.stephenlutar2.workers.dev/__szl/health
-- **x402 inference:** POST https://szl-cosmos-holo.stephenlutar2.workers.dev/v1/chat/completions — returns the x402 402 payment challenge verbatim; pay exact USDC on Base and retry with proof (see [x402/x402_client.py](https://huggingface.co/spaces/SZLHOLDINGS/szl-cosmos-holo/blob/main/x402/x402_client.py))
-- **Origin:** https://szlholdings-szl-cosmos-holo.hf.space
-
-
----
-Governance: SZLHOLDINGS estate asset, provenance-governed (measured truth doctrine).
-
-## What this is NOT
-
-- It is not the SZLHOLDINGS/szl-cosmos public evidence atlas; it is a companion to that repository.
-- It is not fail-open; the stated doctrine is fail-closed, receipts before claims, and readiness never faked.
-- The x402 inference route is not payment-free; it returns a 402 payment challenge and requires exact USDC on Base, followed by a retry with proof.
-- It is not pinned; the metadata sets `pinned: false`.
+The historical x402 example under `x402/` is separate from this flow and is
+excluded from the public container.
