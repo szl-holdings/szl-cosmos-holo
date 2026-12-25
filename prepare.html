@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prepare a Cosmos request</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0; padding:20px; color:#e4f6ff; background:#071322; font:15px/1.45 system-ui; color-scheme:dark}
+main {max-width:760px; margin:auto}
+h2 {font-size:21px; margin:0 0 6px}
+p {color:#b9d5e7; margin:6px 0 14px}
+label {display:block; font-weight:600; margin:12px 0 5px}
+input,textarea,button {font:inherit; border:1px solid #45637d; border-radius:8px; padding:9px; background:#0d2136; color:inherit}
+input[type=file],textarea {width:100%}
+textarea {resize:vertical; min-height:76px}
+input[type=number] {width:90px}
+.actions {display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px}
+button {cursor:pointer; padding:10px 16px}
+#save {background:#7ee8fa; color:#071322; font-weight:700}
+:focus-visible {outline:3px solid #ffce68; outline-offset:2px}
+#status {color:#9eeefd}
+</style>
+</head>
+<body>
+<main>
+<h2>Prepare a private request</h2>
+<p>These inputs stay in this browser. Download the JSON for the private operator. It contains the original image and prompt. Keep it private.</p>
+<label for="image">PNG or JPEG · up to 640 KiB</label>
+<input type="file" accept="image/png,image/jpeg" id="image" autocomplete="off">
+<label for="prompt">Prompt · up to 1,024 characters</label>
+<textarea id="prompt" rows="3" spellcheck="false" autocomplete="off" placeholder="What should Cosmos look for in this image?"></textarea>
+<label for="tokens">Maximum new tokens · 1–48</label>
+<input type="number" min="1" max="48" step="1" id="tokens" value="24" autocomplete="off">
+<div class="actions">
+<button type="button" id="save">Download request</button>
+<button type="button" id="clear">Clear</button>
+</div>
+<p id="status" role="status" aria-live="polite">No generation or sign-in takes place here.</p>
+</main>
+<script>
+"use strict";
+const field = id => document.getElementById(id);
+const statusLine = field("status");
+
+async function prepare(file, text, tokens) {
+  const prompt = text.trim();
+  if (!prompt || Array.from(prompt).length > 1024)
+    throw Error("Enter a prompt of 1 to 1,024 characters.");
+  if (!Number.isInteger(tokens) || tokens < 1 || tokens > 48)
+    throw Error("Choose a whole number from 1 to 48.");
+  if (!file || !file.size || file.size > 640 * 1024)
+    throw Error("Choose a PNG or JPEG up to 640 KiB.");
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const starts = prefix => prefix.every((v, i) => v === bytes[i]);
+  if (!starts([137,80,78,71,13,10,26,10]) && !starts([255,216,255]))
+    throw Error("Choose a PNG or JPEG image.");
+  try {
+    const bitmap = await createImageBitmap(file);
+    bitmap.close();
+  } catch {
+    throw Error("The image could not be decoded.");
+  }
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 8192)
+    binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  return {image_b64: btoa(binary), prompt, max_new_tokens: tokens};
+}
+
+field("save").onclick = async () => {
+  const controls = ["image", "prompt", "tokens", "save", "clear"].map(field);
+  controls.forEach(control => control.disabled = true);
+  try {
+    const payload = await prepare(field("image").files[0], field("prompt").value,
+                                  field("tokens").valueAsNumber);
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(payload)], {type:"application/json"}));
+    link.download = "cosmos-request.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    statusLine.textContent = "Download requested. Only the private operator can submit the file.";
+  } catch (error) {
+    statusLine.textContent = error.message;
+  } finally {
+    controls.forEach(control => control.disabled = false);
+  }
+};
+field("clear").onclick = () => {
+  field("image").value = "";
+  field("prompt").value = "";
+  field("tokens").value = "24";
+  statusLine.textContent = "Inputs cleared. Any downloaded file remains on your device.";
+};
+</script>
+</body>
+</html>

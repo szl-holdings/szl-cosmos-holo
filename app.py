@@ -4,11 +4,13 @@ v3 frontier push:
 - procedural volumetric nebula backdrop (fbm noise shader)
 - LIVE verdicts: fetches the public szl-frontier-receipts-holo dataset, fail-closed to baked receipts
 - champion-retention gauntlet visualization: every real challenger rung vs the incumbent
-- monetized inference tab (x402-metered estate gateway probe, fail-closed)
+- browser-only Cosmos preparation and a metadata-only gateway check
 Backend: Python + Gradio. Frontend: Three.js WebGL2.
 Doctrine: fail-closed, receipts before claims, readiness never faked."""
+import html
+import http.client
 import json
-import urllib.request
+from pathlib import Path
 import gradio as gr
 
 MODELS = [
@@ -82,7 +84,7 @@ RECEIPTS_BAKED = [
     "Cosmos3-Nano-VLM merge — 750/750 tensors overlaid onto Qwen3-VL-8B, 17.5 GB checkpoint",
     "Energy attest — MEASURED-NVML joules, never fabricates a joule",
 ]
-GATEWAY = "https://inference.a-11-oy.com"
+
 
 def manifest_json():
     stars = [{"name": n, "family": f, "color": FAMILY_COLORS.get(f, "#ffffff"),
@@ -101,12 +103,41 @@ def gauntlet_rows():
         [GAUNTLET["incumbent"] + " (INCUMBENT)", "RETAINED", GAUNTLET["incumbent_overall"], "champion"]]
 
 def probe_gateway():
+    """Only query public metadata. No user input, credentials or generation."""
+    hold = "Model metadata unavailable. Generation remains unverified."
+    conn = http.client.HTTPSConnection("inference.a-11-oy.com", timeout=8)
     try:
-        req = urllib.request.Request(GATEWAY, headers={"User-Agent": "szl-cosmos/3.0"})
-        with urllib.request.urlopen(req, timeout=8) as r:
-            return f"gateway LIVE — HTTP {r.status} from {GATEWAY}"
-    except Exception as e:
-        return f"gateway probe failed-closed: {type(e).__name__} — endpoint not reachable from this Space ({GATEWAY})"
+        conn.request("GET", "/v1/models", headers={"Accept": "application/json"})
+        response = conn.getresponse()
+        if response.status != 200:
+            return hold
+        raw = response.read(65537)
+        if len(raw) > 65536:
+            return hold
+        items = json.loads(raw)["data"]
+        if not isinstance(items, list) or not items or not all(
+            isinstance(row, dict) and isinstance(row.get("id"), str) and row["id"].strip()
+            for row in items
+        ):
+            return hold
+        listed = any(row["id"] == "SZLHOLDINGS/cosmos3-nano-vlm-forge-run2" for row in items)
+        return ("Cosmos listed." if listed else "Cosmos absent from catalog.") + (
+            " Metadata only. Revision, GPU lease and generation remain unverified."
+        )
+    except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError, RecursionError):
+        return hold
+    finally:
+        conn.close()
+
+
+def preparation_frame():
+    page = Path(__file__).with_name("prepare.html").read_text(encoding="utf-8")
+    return (
+        '<iframe title="Prepare a private Cosmos request" sandbox="allow-scripts allow-downloads" '
+        'referrerpolicy="no-referrer" style="width:100%;height:590px;border:0;border-radius:12px" '
+        f'srcdoc="{html.escape(page, quote=True)}"></iframe>'
+    )
+
 
 HOLOGRAM_HTML = """<!DOCTYPE html>
 <html><head><meta charset="utf-8"><style>
@@ -291,30 +322,20 @@ with gr.Blocks(title="SZL Cosmos — Holographic Estate Showcase") as demo:
     with gr.Tab("Champion retention gauntlet"):
         gr.Markdown("Every challenger rung ever fired against the incumbent, with real measured scores. No manufactured green.")
         gr.Dataframe(value=gauntlet_rows(), headers=["rung", "verdict", "overall", "note"], interactive=False)
-    with gr.Tab("Monetized inference (x402)"):
-        gr.Markdown("The estate's x402-metered inference gateway (Cosmos3-Nano-VLM and estate models, USDC pay-per-request).")
-        gw = gr.Textbox(value=GATEWAY, label="Gateway endpoint", interactive=False)
-        probe_btn = gr.Button("Probe gateway (fail-closed)")
-        probe_out = gr.Textbox(label="Probe result", interactive=False)
-        probe_btn.click(probe_gateway, None, probe_out)
-        gr.Markdown("Paid calls use x402 (USDC micro-payments). Example: POST " + GATEWAY + "/v1/chat/completions")
+    with gr.Tab("Cosmos · Private request"):
+        gr.HTML(preparation_frame())
         gr.Markdown(
-            "### Estate x402 client (Kimi Pro, receipts-verified)\n"
-            "Full fail-closed client lives in [x402/x402_client.py](https://huggingface.co/spaces/SZLHOLDINGS/szl-cosmos-holo/blob/main/x402/x402_client.py):\n"
-            "x402 v1+v2 headers, EIP-3009 TransferWithAuthorization for exact USDC on Base, spending cap,\n"
-            "redirect-stripping, and fsynced JSONL payment receipts. No completion is returned without a\n"
-            "settlement tx hash and a durable receipt.\n\n"
-            "```python\n"
-            "from x402_client import X402Client\n"
-            "client = X402Client(max_amount_usdc=\"1.00\", receipt_path=\"./x402_receipts.jsonl\")\n"
-            "completion = client.post_json(\"/v1/chat/completions\", payload)\n"
-            "```"
+            "Only the owner can run the separate private client. "
+            "Never enter credentials here. The optional check reads public model names only."
         )
+        probe_btn = gr.Button("Check public model catalog")
+        probe_out = gr.Textbox(label="Catalog observation", interactive=False)
+        probe_btn.click(probe_gateway, None, probe_out)
     with gr.Tab("Receipts"):
         gr.Markdown(
             "### Estate receipts (fail-closed, published in this repo)\n"
             "- **szl-cosmos-holo launch** — runtime verified, 3 build incidents disclosed (receipts/launch_v3.json)\n"
-            "- **Frontier workforce delivery** — Nemotron 10-step plan + Kimi Pro x402 client & CF runbook,\n"
+            "- **Frontier workforce delivery** — Archived engineering plan and edge runbook,\n"
             "  doctrine check passed, honest limitations disclosed (receipts/frontier_workforce.json)\n"
             "- **Champion retention gauntlet** — incumbent r20-shrink25 retained through 10 challengers,\n"
             "  r33 closest-ever 0.9271 vs gate 0.9322, no manufactured green\n"
@@ -335,5 +356,5 @@ with gr.Blocks(title="SZL Cosmos — Holographic Estate Showcase") as demo:
     with gr.Tab("Proof core"):
         gr.Markdown("- Lean: lutar-lean corpus (Axle-verified theorems, SORRIES gate)\n- Rust: creusot/Why3 verification lane (verify-rust-std subset)\n- Receipts: DSSE-signed, hash-chained wave-logs - failures recorded, never hidden\n- Live mirror: SZLHOLDINGS/szl-frontier-receipts-holo (public)")
 
-demo.launch(server_name="0.0.0.0", server_port=7860
-)
+if __name__ == "__main__":
+    demo.launch(server_name="0.0.0.0", server_port=7860)
