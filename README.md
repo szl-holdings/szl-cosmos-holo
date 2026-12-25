@@ -19,8 +19,10 @@ live verdicts from the public wave-logs mirror, and local Cosmos request prepara
 ## Prepare a request
 
 Open **Cosmos · Private request** in the showcase or open `prepare.html` offline.
-Select a PNG or JPEG up to 640 KiB, enter a prompt (1–1,024 characters after
-trimming), choose 1–48 new tokens, then download the JSON. The file includes
+Select a still PNG or JPEG up to 640 KiB. Each side may be at most 4,096
+pixels and the total may be at most 4,194,304 pixels. Animated images are
+rejected before pixel decoding. Enter a prompt (1–1,024 characters after
+trimming, no NUL characters), choose 1–48 new tokens, then download the JSON. The file includes
 the original image, including any embedded metadata. Keep it private. The form
 has no upload, login, payment or generation action. The optional public check
 reads only the model catalog and cannot establish serving readiness.
@@ -49,7 +51,8 @@ remote outcome unknown.
 
 Only HTTP 200 JSON with exactly the pinned model
 `SZLHOLDINGS/cosmos3-nano-vlm-forge-run2`, revision
-`63ca28e1c5a82a14a0213d650ae723039e435eab`, a string `answer`, and
+`63ca28e1c5a82a14a0213d650ae723039e435eab`, a nonblank `answer` of at most 4,096 characters (including whitespace) without
+NUL characters, and
 `fallback: false` is returned on stdout. Treat output as private. Failures
 exit nonzero with a generic diagnostic. Limits are 1 MiB of input JSON,
 64 KiB of response and a 15-second socket timeout. Gateway admission,

@@ -14,9 +14,13 @@ from PIL import Image
 import operator_client as client
 
 
-def picture(fmt="PNG"):
+def picture(fmt="PNG", size=(2, 2), *, animated=False):
     buf = io.BytesIO()
-    Image.new("RGB", (2, 2), "blue").save(buf, fmt)
+    image = Image.new("RGB", size, "blue")
+    if animated:
+        image.save(buf, fmt, save_all=True, append_images=[Image.new("RGB", size, "red")])
+    else:
+        image.save(buf, fmt)
     return base64.b64encode(buf.getvalue()).decode()
 
 
@@ -56,7 +60,11 @@ class ClientTests(unittest.TestCase):
                        input=module.replace("__MANIFEST__", "{}"), text=True, check=True)
 
     def test_browser_to_operator(self):
-        data = subprocess.check_output(["node", "tests/preparation.mjs", picture()])
+        data = subprocess.check_output([
+            "node", "tests/preparation.mjs", picture(), picture("JPEG"),
+            picture("PNG", (4097, 1)), picture("JPEG", (1, 4097)),
+            picture("PNG", (2048, 2049)), picture(animated=True),
+        ])
         self.assertEqual(client.run_once(io.BytesIO(data)), RESULT)
         self.assertNotIn("PAYMENT_CONTEXT", os.environ)
         self.connection.assert_called_once_with("inference.a-11-oy.com", timeout=15)
@@ -75,6 +83,36 @@ class ClientTests(unittest.TestCase):
         for fmt, count in (("PNG", 1), ("JPEG", 48)):
             row = dict(REQUEST, image_b64=picture(fmt), prompt="🌌" * 1024, max_new_tokens=count)
             self.assertEqual(json.loads(client.request_body(dump(row))), row)
+
+    def test_still_image_boundaries(self):
+        for fmt, size in (("PNG", (4096, 1024)), ("JPEG", (1024, 4096))):
+            with self.subTest(fmt=fmt, size=size):
+                client._check_image(picture(fmt, size))
+
+    def test_refuse_before_loading_pixels(self):
+        for encoded in (picture("PNG", (4097, 1)), picture("JPEG", (1, 4097)),
+                        picture("PNG", (2048, 2049)), picture(animated=True)):
+            os.environ["PAYMENT_CONTEXT"] = "synthetic.once.only"
+            raw = dump(dict(REQUEST, image_b64=encoded))
+            with patch("PIL.ImageFile.ImageFile.load", side_effect=AssertionError("decoded")):
+                with self.assertRaises(client.Refused):
+                    client.run_once(io.BytesIO(raw))
+            self.connection.assert_not_called()
+
+    def test_prompt_nul_never_connects(self):
+        with self.assertRaises(client.Refused):
+            client.run_once(io.BytesIO(dump(dict(REQUEST, prompt="left\x00right"))))
+        self.connection.assert_not_called()
+
+    def test_answer_constraints(self):
+        for answer in ("", " \t\r\n\u2003", "\x00", "left\x00right",
+                       "a" * 4097, "a" * 4096 + " "):
+            self.response.read.return_value = dump(dict(RESULT, answer=answer))
+            with self.assertRaises(client.Refused):
+                client.read_response(self.response)
+        for answer in ("x", "🌌" * 4096, "  blue  "):
+            self.response.read.return_value = dump(dict(RESULT, answer=answer))
+            self.assertEqual(client.read_response(self.response)["answer"], answer)
 
     def test_bad_input_never_connects(self):
         bad = [{"prompt": p} for p in ("", "  \n", "a" * 1025, None, 9)]

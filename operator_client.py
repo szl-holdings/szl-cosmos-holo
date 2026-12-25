@@ -16,6 +16,9 @@ PATH = "/v1/cosmos/generate"
 MODEL = "SZLHOLDINGS/cosmos3-nano-vlm-forge-run2"
 REVISION = "63ca28e1c5a82a14a0213d650ae723039e435eab"
 IMAGE_LIMIT = 640 * 1024
+SIDE_LIMIT = 4096
+PIXEL_LIMIT = 4_194_304
+ANSWER_LIMIT = 4096
 INPUT_LIMIT = 1024 * 1024
 RESPONSE_LIMIT = 64 * 1024
 TIMEOUT = 15
@@ -52,6 +55,16 @@ def _check_image(encoded):
         warnings.simplefilter("error", Image.DecompressionBombWarning)
         for check in ("verify", "load"):
             with Image.open(io.BytesIO(data), formats=("PNG", "JPEG")) as image:
+                # Pillow reads the header lazily. Check each handle before decoding.
+                width, height = image.size
+                if (not 1 <= width <= SIDE_LIMIT or not 1 <= height <= SIDE_LIMIT
+                        or width * height > PIXEL_LIMIT):
+                    raise Refused("Image dimensions exceed the allowed limits.")
+                if (image.format not in ("PNG", "JPEG")
+                        or getattr(image, "is_animated", False)
+                        or getattr(image, "n_frames", 1) != 1
+                        or image.get_format_mimetype() == "image/apng"):
+                    raise Refused("Expected a single still PNG or JPEG.")
                 if check == "verify":
                     image.verify()
                 else:
@@ -65,7 +78,9 @@ def request_body(raw):
     if set(obj) != {"image_b64", "prompt", "max_new_tokens"}:
         raise Refused("Unexpected request fields.")
     prompt = obj["prompt"]
-    if not isinstance(prompt, str) or not 1 <= len(prompt.strip()) <= 1024:
+    if not isinstance(prompt, str) or "\x00" in prompt:
+        raise Refused("Expected a text prompt without NUL characters.")
+    if not 1 <= len(prompt.strip()) <= 1024:
         raise Refused("Prompt must contain 1 to 1024 characters after trimming.")
     tokens = obj["max_new_tokens"]
     if type(tokens) is not int or not 1 <= tokens <= 48:
@@ -90,7 +105,10 @@ def read_response(response):
             or obj["model"] != MODEL or obj["revision"] != REVISION
             or not isinstance(obj["answer"], str) or obj["fallback"] is not False):
         raise Refused("Unverified Cosmos response.")
-    obj["answer"].encode("utf-8")  # Reject unpaired surrogates.
+    answer = obj["answer"]
+    if len(answer) > ANSWER_LIMIT or "\x00" in answer or not answer.strip():
+        raise Refused("Invalid Cosmos answer.")
+    answer.encode("utf-8")  # Reject unpaired surrogates.
     return obj
 
 
